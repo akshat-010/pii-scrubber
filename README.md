@@ -113,8 +113,9 @@ Select your target profile from the dropdown menu, paste your text, and click **
 
 2. **Install required dependencies**
    ```bash
-   pip install flask spacy
+   pip install -r requirements.txt
    ```
+   *(Alternatively: `pip install flask spacy`)*
 
 3. **Download the spaCy English language model**
    ```bash
@@ -127,7 +128,7 @@ Select your target profile from the dropdown menu, paste your text, and click **
    ```
 
 5. **Open in your browser**
-   Navigate to `http://127.0.0` to start scrubbing text.
+   Navigate to `http://127.0.0.1:5000` to start scrubbing text.
 
 ---
 
@@ -137,9 +138,6 @@ Select your target profile from the dropdown menu, paste your text, and click **
 * Direct document upload and batch scrubbing for `.pdf`, `.docx`, and `.csv` files.
 * REST API endpoints for seamless integration into enterprise data pipelines.
 * Multi-language PII detection support.
-
----
-
 
 ---
 
