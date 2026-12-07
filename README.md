@@ -14,6 +14,7 @@ An automated, privacy-aware text anonymization web application built using a hyb
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
 - [Future Scope](#-future-scope)
+- [References](#-references)
 
 
 ---
