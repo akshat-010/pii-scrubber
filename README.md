@@ -14,7 +14,7 @@ An automated, privacy-aware text anonymization web application built using a hyb
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
 - [Future Scope](#-future-scope)
-- [Author & Academic Info](#-author--academic-info)
+
 
 ---
 
@@ -140,11 +140,6 @@ Select your target profile from the dropdown menu, paste your text, and click **
 
 ---
 
-## 👨‍💻 Author & Academic Info
-
-* **Name:** Akshat Yadav
-* **Course:** Natural Language Processing
-* **Roll No:** 44030725023
 
 ---
 
