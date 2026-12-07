@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Scrubber</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+
+    <h1>PII Scrubber</h1>
+
+    <form id="scrubberForm" action="/scrub" method="post">
+        
+       <p>Select the type of data you want to Scrub:</p>
+        <select class="button" name="profile" required>
+            <option value="general" {{ 'selected' if current_profile == 'general' else '' }}>General</option>
+            <option value="medical" {{ 'selected' if current_profile == 'medical' else '' }}>Medical</option>
+            <option value="banking" {{ 'selected' if current_profile == 'banking' else '' }}>Banking</option>
+        </select>
+
+        <hr />
+
+        <p>
+            After entering the text click on the button
+            <button class="button" type="submit" id="scrub">Scrub</button>
+            to generate scrubbed/redacted text
+        </p>
+
+        <div class="textarea-container">
+            <textarea id="area1" name="input_text" placeholder="Enter the text here that you want to scrub..." 
+            required maxlength="10000">{{ input_text or '' }}</textarea>
+
+            <textarea id="area2" name="output_text" readonly placeholder="Scrubbed text will appear here...">{{ output_text or '' }}</textarea>
+
+
+        </div>
+
+        <div class="cbtn-container">
+            <button class="button" type="button" id="copy">Copy</button>
+            <button class="button" type="button" id="reset">Clear All</button>
+        </div>
+
+    </form>
+
+    <!--javascript-->
+    <script>
+        const form = document.getElementById("scrubberForm");
+        const inputArea = document.getElementById("area1");
+        const outputArea = document.getElementById("area2");
+        const copyBtn = document.getElementById("copy");
+        const clearBtn = document.getElementById("reset");
+
+        form.addEventListener("submit", function (e) {
+            if (inputArea.value.trim() === "") {
+            e.preventDefault();
+            alert("Please enter some text to scrub.");
+            }
+        });
+
+        copyBtn.addEventListener("click", function () {
+            if (outputArea.value.trim() === "") {
+            alert("Nothing to copy.");
+            return;
+            }
+
+            outputArea.select();
+            document.execCommand("copy");
+            alert("Copied!");
+        });
+
+        clearBtn.addEventListener("click", function () {
+            inputArea.value = "";
+            outputArea.value = "";
+        });
+    </script>
+
+
+</body>
+</html>
